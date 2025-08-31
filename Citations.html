@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APA 7th Edition Citer for Indian Sources</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .citation-output {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+        .hanging-indent {
+            text-indent: -2em;
+            padding-left: 2em;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="container bg-white rounded-xl shadow-2xl p-8">
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">APA 7th Edition Citer 🇮🇳</h1>
+        <p class="text-gray-500">Generate citations for various sources in an Indian context.</p>
+    </div>
+
+    <div class="mb-6">
+        <label for="source-type" class="block text-gray-700 font-semibold mb-2">Select Source Type:</label>
+        <select id="source-type" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+            <option value="">-- Choose a source type --</option>
+            <option value="research_paper">Research Paper / Journal Article</option>
+            <option value="news_article">News Article / Online Article</option>
+            <option value="law">Section of Law / Act of Parliament (India)</option>
+            <option value="parliamentary_debate">Parliamentary Debate (India)</option>
+            <option value="international_judgment">International Judgment</option>
+            <option value="book">Book</option>
+        </select>
+    </div>
+
+    <form id="citation-form" class="space-y-4">
+        <div id="author-field" class="hidden">
+            <label for="author-name" class="block text-gray-700 font-semibold mb-2">Author(s):</label>
+            <input type="text" id="author-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="Last Name, F. M.">
+            <p class="text-sm text-gray-500 mt-1">Example: Singh, S. M., & Kumar, R. or National Law University of India</p>
+        </div>
+
+        <div id="title-field" class="hidden">
+            <label for="title" class="block text-gray-700 font-semibold mb-2">Title:</label>
+            <input type="text" id="title" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+        </div>
+
+        <div id="pub-date-field" class="hidden">
+            <label for="pub-date" class="block text-gray-700 font-semibold mb-2">Publication Year:</label>
+            <input type="text" id="pub-date" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="YYYY">
+        </div>
+
+        <div id="journal-field" class="hidden">
+            <label for="journal" class="block text-gray-700 font-semibold mb-2">Journal/Periodical Name:</label>
+            <input type="text" id="journal" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="Italicized in citation">
+        </div>
+
+        <div id="volume-field" class="hidden">
+            <label for="volume" class="block text-gray-700 font-semibold mb-2">Volume:</label>
+            <input type="text" id="volume" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+        </div>
+
+        <div id="issue-field" class="hidden">
+            <label for="issue" class="block text-gray-700 font-semibold mb-2">Issue:</label>
+            <input type="text" id="issue" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+        </div>
+
+        <div id="pages-field" class="hidden">
+            <label for="pages" class="block text-gray-700 font-semibold mb-2">Pages:</label>
+            <input type="text" id="pages" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="23-45">
+        </div>
+
+        <div id="url-field" class="hidden">
+            <label for="url" class="block text-gray-700 font-semibold mb-2">URL:</label>
+            <input type="text" id="url" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="https://www.example.com">
+        </div>
+
+        <!-- Law Fields -->
+        <div id="law-fields" class="hidden">
+            <label for="law-name" class="block text-gray-700 font-semibold mb-2">Law/Act Name:</label>
+            <input type="text" id="law-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., The Information Technology Act">
+
+            <label for="law-year" class="block text-gray-700 font-semibold mt-4 mb-2">Year of Enactment:</label>
+            <input type="text" id="law-year" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="YYYY">
+
+            <label for="law-section" class="block text-gray-700 font-semibold mt-4 mb-2">Section Number:</label>
+            <input type="text" id="law-section" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., § 66A">
+        </div>
+        
+        <!-- Parliamentary Debate Fields -->
+        <div id="parliamentary-debate-fields" class="hidden">
+            <label for="speaker-name" class="block text-gray-700 font-semibold mb-2">Speaker's Name:</label>
+            <input type="text" id="speaker-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., Shri Amit Shah">
+            
+            <label for="debate-date" class="block text-gray-700 font-semibold mt-4 mb-2">Date of Debate:</label>
+            <input type="date" id="debate-date" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+
+            <label for="chamber" class="block text-gray-700 font-semibold mt-4 mb-2">Chamber:</label>
+            <select id="chamber" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+                <option value="Lok Sabha">Lok Sabha</option>
+                <option value="Rajya Sabha">Rajya Sabha</option>
+            </select>
+            
+            <label for="debate-page" class="block text-gray-700 font-semibold mt-4 mb-2">Page Number(s) of Transcript:</label>
+            <input type="text" id="debate-page" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., 25-26">
+        </div>
+
+        <!-- International Judgment Fields -->
+        <div id="judgment-fields" class="hidden">
+            <label for="case-name" class="block text-gray-700 font-semibold mb-2">Case Name:</label>
+            <input type="text" id="case-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., Nicaragua v. United States">
+            
+            <label for="court-name" class="block text-gray-700 font-semibold mt-4 mb-2">Court Name:</label>
+            <input type="text" id="court-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., International Court of Justice">
+            
+            <label for="judgment-year" class="block text-gray-700 font-semibold mt-4 mb-2">Year of Judgment:</label>
+            <input type="text" id="judgment-year" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="YYYY">
+            
+            <label for="reporter-abbrev" class="block text-gray-700 font-semibold mt-4 mb-2">Reporter Abbreviation:</label>
+            <input type="text" id="reporter-abbrev" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200" placeholder="e.g., ICJ Rep.">
+            
+            <label for="reporter-volume" class="block text-gray-700 font-semibold mt-4 mb-2">Reporter Volume:</label>
+            <input type="text" id="reporter-volume" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+            
+            <label for="judgment-page" class="block text-gray-700 font-semibold mt-4 mb-2">Page Number:</label>
+            <input type="text" id="judgment-page" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+        </div>
+
+        <div id="publisher-field" class="hidden">
+            <label for="publisher" class="block text-gray-700 font-semibold mb-2">Publisher:</label>
+            <input type="text" id="publisher" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-200">
+        </div>
+
+        <button type="button" id="generate-btn" class="w-full mt-6 py-3 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition duration-300">Generate Citation</button>
+    </form>
+
+    <div id="citation-output" class="hidden mt-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Your Citation:</h2>
+        <div class="citation-output text-gray-800"></div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sourceTypeSelect = document.getElementById('source-type');
+        const form = document.getElementById('citation-form');
+        const generateBtn = document.getElementById('generate-btn');
+        const citationOutputDiv = document.getElementById('citation-output');
+        const citationOutputContent = citationOutputDiv.querySelector('.citation-output');
+
+        const fields = {
+            'research_paper': ['author-field', 'pub-date-field', 'title-field', 'journal-field', 'volume-field', 'issue-field', 'pages-field', 'url-field'],
+            'news_article': ['author-field', 'pub-date-field', 'title-field', 'journal-field', 'url-field'],
+            'law': ['law-fields'],
+            'parliamentary_debate': ['parliamentary-debate-fields'],
+            'international_judgment': ['judgment-fields'],
+            'book': ['author-field', 'pub-date-field', 'title-field', 'publisher-field']
+        };
+
+        const fieldElements = {};
+        for (const type in fields) {
+            fields[type].forEach(id => {
+                fieldElements[id] = document.getElementById(id);
+            });
+        }
+
+        function showFields(type) {
+            // Hide all fields first
+            Object.values(fieldElements).forEach(el => el.classList.add('hidden'));
+            
+            // Show only the relevant fields
+            if (fields[type]) {
+                fields[type].forEach(id => {
+                    const el = fieldElements[id];
+                    if (el) el.classList.remove('hidden');
+                });
+            }
+        }
+
+        sourceTypeSelect.addEventListener('change', (e) => {
+            const selectedType = e.target.value;
+            showFields(selectedType);
+            citationOutputDiv.classList.add('hidden');
+            form.reset();
+        });
+
+        generateBtn.addEventListener('click', () => {
+            const selectedType = sourceTypeSelect.value;
+            let citation = "";
+            let errorMessage = "";
+
+            if (!selectedType) {
+                errorMessage = "Please select a source type.";
+            } else {
+                switch (selectedType) {
+                    case 'research_paper':
+                    case 'news_article':
+                        const author = document.getElementById('author-name').value.trim();
+                        const pubDate = document.getElementById('pub-date').value.trim();
+                        const title = document.getElementById('title').value.trim();
+                        const journal = document.getElementById('journal').value.trim();
+                        const url = document.getElementById('url').value.trim();
+
+                        if (!author || !pubDate || !title || !journal) {
+                            errorMessage = "Please fill in all required fields (Author, Year, Title, Journal).";
+                        } else {
+                            const date = `(${pubDate}).`;
+                            let formattedTitle = title;
+                            
+                            if (selectedType === 'research_paper') {
+                                const volume = document.getElementById('volume').value.trim();
+                                const issue = document.getElementById('issue').value.trim();
+                                const pages = document.getElementById('pages').value.trim();
+                                
+                                formattedTitle = title.endsWith('.') ? title : title + '.';
+
+                                let volumeAndIssue = '';
+                                if (volume) {
+                                    volumeAndIssue += `<i>${volume}</i>`;
+                                    if (issue) {
+                                        volumeAndIssue += `(${issue})`;
+                                    }
+                                }
+                                
+                                const pageInfo = pages ? `, ${pages}` : '';
+                                
+                                citation = `${author}. ${date} ${formattedTitle} <i>${journal}</i>, ${volumeAndIssue}${pageInfo}. ${url}`;
+                            } else {
+                                // News article/Online article format
+                                citation = `${author}. (${pubDate}). ${title}. <i>${journal}</i>. ${url}`;
+                            }
+                        }
+                        break;
+                    case 'law':
+                        const lawName = document.getElementById('law-name').value.trim();
+                        const lawYear = document.getElementById('law-year').value.trim();
+                        const lawSection = document.getElementById('law-section').value.trim();
+                        
+                        if (!lawName || !lawYear || !lawSection) {
+                            errorMessage = "Please fill in all required fields (Law Name, Year, Section).";
+                        } else {
+                            citation = `<i>${lawName}, ${lawYear}</i>, § ${lawSection}.`;
+                        }
+                        break;
+                    case 'parliamentary_debate':
+                        const speakerName = document.getElementById('speaker-name').value.trim();
+                        const debateDateInput = document.getElementById('debate-date').value.trim();
+                        const chamber = document.getElementById('chamber').value.trim();
+                        const debatePage = document.getElementById('debate-page').value.trim();
+
+                        if (!speakerName || !debateDateInput || !chamber || !debatePage) {
+                            errorMessage = "Please fill in all required fields.";
+                        } else {
+                             const date = new Date(debateDateInput);
+                             const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                             const formattedDate = date.toLocaleDateString('en-US', options);
+                            citation = `${speakerName}. (${formattedDate}). [Speech]. <i>India, Parliamentary Debates</i>, ${chamber}, p. ${debatePage}.`;
+                        }
+                        break;
+                    case 'international_judgment':
+                        const caseName = document.getElementById('case-name').value.trim();
+                        const courtName = document.getElementById('court-name').value.trim();
+                        const judgmentYear = document.getElementById('judgment-year').value.trim();
+                        const reporterAbbrev = document.getElementById('reporter-abbrev').value.trim();
+                        const reporterVolume = document.getElementById('reporter-volume').value.trim();
+                        const judgmentPage = document.getElementById('judgment-page').value.trim();
+                        
+                        if (!caseName || !courtName || !judgmentYear || !reporterAbbrev || !reporterVolume || !judgmentPage) {
+                            errorMessage = "Please fill in all required fields.";
+                        } else {
+                            citation = `<i>${caseName}</i>, ${reporterVolume} ${reporterAbbrev} ${judgmentPage} (${courtName}, ${judgmentYear}).`;
+                        }
+                        break;
+                    case 'book':
+                        const bookAuthor = document.getElementById('author-name').value.trim();
+                        const bookPubDate = document.getElementById('pub-date').value.trim();
+                        const bookTitle = document.getElementById('title').value.trim();
+                        const bookPublisher = document.getElementById('publisher').value.trim();
+
+                        if (!bookAuthor || !bookPubDate || !bookTitle || !bookPublisher) {
+                            errorMessage = "Please fill in all required fields.";
+                        } else {
+                            citation = `${bookAuthor}. (${bookPubDate}). <i>${bookTitle}</i>. ${bookPublisher}.`;
+                        }
+                        break;
+                }
+            }
+
+            if (errorMessage) {
+                citationOutputContent.innerHTML = `<p class="text-red-600">${errorMessage}</p>`;
+                citationOutputDiv.classList.remove('hidden');
+            } else {
+                citationOutputContent.innerHTML = `<p class="hanging-indent">${citation}</p>`;
+                citationOutputDiv.classList.remove('hidden');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
